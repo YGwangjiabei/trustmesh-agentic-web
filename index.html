@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrustMesh — Open Agentic Web Studio &amp; Peer Trust Runtime</title>
+  <meta name="description" content="TrustMesh is an open, zero-build studio for publishing portable multi-agent networks, auditing Worldwide Agentic Web MVP Profile 0.3 conformance, and composing peer agent sites behind an explicit consent gate and a default-deny sly_data firewall." />
+  <meta name="theme-color" content="#070a16" />
+  <meta property="og:title" content="TrustMesh — Open Agentic Web Studio &amp; Peer Trust Runtime" />
+  <meta property="og:description" content="Portable multi-agent networks, consent-gated peer federation, a red-shield sly_data firewall and confirmed Site Actions — all in your browser." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1024'/%3E%3Cpath d='M32 9 53 21v22L32 55 11 43V21z' fill='none' stroke='%234de3ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23a78bfa'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ═══════════════════════ TOP BAR ═══════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" data-action="tab" data-tab="studio" aria-label="TrustMesh home — open Live Agentic Studio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4de3ff" />
+                <stop offset="0.55" stop-color="#818cf8" />
+                <stop offset="1" stop-color="#c084fc" />
+              </linearGradient>
+            </defs>
+            <path d="M20 3.5 34.5 11.6v16.8L20 36.5 5.5 28.4V11.6z" fill="rgba(13,20,42,.8)" stroke="url(#brandGrad)" stroke-width="2.2" />
+            <path d="M20 12 27.2 16.2v7.6L20 28l-7.2-4.2v-7.6z" fill="none" stroke="url(#brandGrad)" stroke-width="1.8" opacity=".85" />
+            <circle cx="20" cy="20" r="3.1" fill="#4de3ff" />
+            <circle cx="20" cy="12" r="1.7" fill="#c084fc" />
+            <circle cx="27.2" cy="23.8" r="1.7" fill="#c084fc" />
+            <circle cx="12.8" cy="23.8" r="1.7" fill="#c084fc" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Trust<span>Mesh</span></strong>
+          <small>Open Agentic Web Studio · Peer Trust Runtime</small>
+        </span>
+      </button>
+
+      <button type="button" class="compliance-badge" id="complianceBadge" data-action="tab" data-tab="validator" title="Open the Spec Conformance Validator">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span id="complianceBadgeText">MVP Profile 0.3 Compliant</span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="segmented" role="group" aria-label="Inference mode">
+          <button type="button" class="seg-btn is-active" data-action="mode" data-mode="demo" id="modeDemoBtn" aria-pressed="true">Zero-Key Demo</button>
+          <button type="button" class="seg-btn" data-action="mode" data-mode="byok" id="modeByokBtn" aria-pressed="false">BYOK LLM</button>
+        </div>
+        <button type="button" class="btn btn-ghost" data-action="open-router" id="openRouterBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          Configure LLM Router
+        </button>
+        <button type="button" class="btn btn-ghost" data-action="tab" data-tab="inspector">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg>
+          Inspect Manifest
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <!-- ═══════════════════════ RUNTIME STRIP ═══════════════════════ -->
+    <section class="runtime-strip" aria-label="Runtime overview">
+      <div class="strip-cell">
+        <span class="strip-label">Caller network</span>
+        <strong class="strip-value mono" id="stripNetwork">trustmesh-coordinator</strong>
+        <span class="strip-sub">front agent · <code>mesh_orchestrator</code></span>
+      </div>
+      <div class="strip-cell">
+        <span class="strip-label">Active router</span>
+        <strong class="strip-value" id="routerStripLabel">Zero-Key Demo Engine</strong>
+        <span class="strip-sub" id="routerStripSub">No key · local deterministic run</span>
+      </div>
+      <div class="strip-cell">
+        <span class="strip-label">sly_data policy</span>
+        <strong class="strip-value">deny-by-default</strong>
+        <span class="strip-sub">allow <code>session_locale</code>, <code>budget_tier</code></span>
+      </div>
+      <div class="strip-cell">
+        <span class="strip-label">Site Actions</span>
+        <strong class="strip-value">2 write · 1 read</strong>
+        <span class="strip-sub">every write requires your confirmation</span>
+      </div>
+      <div class="strip-cell">
+        <span class="strip-label">Conformance</span>
+        <strong class="strip-value" id="stripScore">Checking…</strong>
+        <span class="strip-sub" id="stripScoreSub">Worldwide Agentic Web MVP Profile 0.3</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ TABS ═══════════════════════ -->
+    <nav class="tabs" role="tablist" aria-label="TrustMesh workspaces">
+      <button type="button" class="tab-btn is-active" role="tab" id="tabBtn-studio" aria-selected="true" aria-controls="tab-studio" data-action="tab" data-tab="studio">
+        <span class="tab-num">01</span>
+        <span class="tab-copy"><strong>Live Agentic Studio</strong><small>Chat · topology · trace · workspace</small></span>
+        <span class="tab-live" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-validator" aria-selected="false" aria-controls="tab-validator" data-action="tab" data-tab="validator">
+        <span class="tab-num">02</span>
+        <span class="tab-copy"><strong>Spec Conformance Validator</strong><small>Open-source community tool · score 0–100</small></span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-inspector" aria-selected="false" aria-controls="tab-inspector" data-action="tab" data-tab="inspector">
+        <span class="tab-num">03</span>
+        <span class="tab-copy"><strong>Network &amp; Manifest Inspector</strong><small>Published JSON · permission matrix</small></span>
+      </button>
+    </nav>
+
+    <!-- ═══════════════════════ TAB 1 · STUDIO ═══════════════════════ -->
+    <section id="tab-studio" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-studio">
+      <div class="studio-grid">
+
+        <!-- LEFT: chat -->
+        <section class="panel chat-panel" aria-label="Agent conversation">
+          <header class="panel-head">
+            <div class="panel-head-copy">
+              <h2>Agent Session</h2>
+              <p class="panel-sub">mesh_orchestrator · coordinator</p>
+            </div>
+            <div class="panel-head-right">
+              <span class="live-pill"><span class="live-dot" aria-hidden="true"></span><span id="sessionModePill">Demo engine</span></span>
+              <button type="button" class="icon-btn" data-action="reset-session" title="Reset session and replay the welcome message" aria-label="Reset session">↺</button>
+            </div>
+          </header>
+
+          <div class="scenario-block">
+            <div class="scenario-label">One-click scenarios <span>real runtime paths · no API key needed</span></div>
+            <div class="scenario-list" id="scenarioList">
+              <button type="button" class="scenario-btn" data-action="scenario" data-scenario="peer-federation" title="Peer Federation + Grant Match — audit, consent gate, sanitized peer run, confirmed workspace writes">
+                <span class="scenario-num">01</span>
+                <span class="scenario-copy">
+                  <strong>Peer Federation + Grant Match</strong>
+                  <small>Audit → consent gate → sanitized peer run → confirmed workspace writes</small>
+                </span>
+                <span class="scenario-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="scenario-btn" data-action="scenario" data-scenario="sly-data-firewall" title="sly_data Privacy Firewall Test — watch API key, email and payment token get blocked before the peer boundary">
+                <span class="scenario-num">02</span>
+                <span class="scenario-copy">
+                  <strong>sly_data Privacy Firewall Test</strong>
+                  <small>Watch API key, email and payment token get blocked before the peer boundary</small>
+                </span>
+                <span class="scenario-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="scenario-btn" data-action="scenario" data-scenario="site-action-dom" title="Agentic DOM Site Action — agent proposes structured writes, you confirm each one, the board updates live">
+                <span class="scenario-num">03</span>
+                <span class="scenario-copy">
+                  <strong>Agentic DOM Site Action</strong>
+                  <small>Agent proposes structured writes · you confirm · the board updates live</small>
+                </span>
+                <span class="scenario-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <label class="sr-only" for="chatInput">Message mesh_orchestrator</label>
+            <textarea id="chatInput" data-agent-check="input" rows="2" maxlength="1200" placeholder="Ask for a grant match, test the sly_data firewall, or plan a launch sprint…"></textarea>
+            <div class="composer-row">
+              <span class="composer-hint" id="composerHint">Enter to send · Shift+Enter for a new line</span>
+              <button type="submit" class="btn btn-primary" id="sendBtn" data-agent-check="send">
+                <span id="sendBtnLabel">Send</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- MIDDLE: topology + trace -->
+        <div class="middle-col">
+          <section class="panel topology-panel" aria-label="Multi-agent topology">
+            <header class="panel-head">
+              <div class="panel-head-copy">
+                <h2>Multi-Agent Topology</h2>
+                <p class="panel-sub">Live hop &amp; step telemetry across the trust boundary</p>
+              </div>
+              <div class="topo-stats">
+                <span>Steps <strong id="statSteps">0</strong></span>
+                <span>Hops <strong id="statHops">0</strong></span>
+              </div>
+            </header>
+            <div class="topology-canvas">
+              <svg id="topologySvg" viewBox="0 0 572 392" role="img" aria-label="Agent topology: caller agents mesh_orchestrator, trust_auditor and deal_planner on the left; a trust boundary with Consent Gate and sly_data Firewall in the middle; peer agents grant_advisor and eligibility_checker on the right; the caller DOM Workspace Board at the bottom.">
+                <!-- zones -->
+                <rect class="topo-zone zone-caller" x="10" y="10" width="180" height="308" rx="16" />
+                <rect class="topo-zone zone-boundary" x="198" y="10" width="150" height="308" rx="16" />
+                <rect class="topo-zone zone-peer" x="364" y="10" width="198" height="308" rx="16" />
+                <rect class="topo-zone zone-workspace" x="198" y="324" width="364" height="58" rx="16" />
+                <text class="zone-label" x="22" y="27">CALLER SITE</text>
+                <text class="zone-label" x="208" y="27">TRUST BOUNDARY</text>
+                <text class="zone-label" x="374" y="27">PEER SITE · IN YOUR BROWSER</text>
+                <text class="zone-label" x="208" y="349">CALLER DOM</text>
+                <text class="zone-sublabel" x="208" y="362">confirmed writes only</text>
+
+                <!-- edges -->
+                <path id="e1" class="topo-edge" d="M100 87 L100 144" />
+                <path id="e8" class="topo-edge" d="M100 192 L100 248" />
+                <path id="e2" class="topo-edge" d="M166 61 C 186 61, 186 106, 204 109" />
+                <path id="e3" class="topo-edge" d="M152 87 C 180 122, 168 202, 204 209" />
+                <path id="e4" class="topo-edge" d="M338 109 C 356 109, 372 140, 394 147" />
+                <path id="e5" class="topo-edge" d="M338 209 C 360 202, 372 162, 394 157" />
+                <path id="e6" class="topo-edge" d="M463 175 L463 234" />
+                <path id="e7" class="topo-edge" d="M396 265 C 330 280, 262 273, 168 273" />
+                <path id="e9" class="topo-edge" d="M166 279 C 232 288, 250 353, 323 353" />
+
+                <!-- nodes -->
+                <g class="topo-node node-caller" data-node="orchestrator">
+                  <rect class="node-box" x="34" y="41" width="132" height="46" rx="12" />
+                  <text class="node-title" x="100" y="60">mesh_orchestrator</text>
+                  <text class="node-sub" x="100" y="75">front agent · plans</text>
+                </g>
+                <g class="topo-node node-caller" data-node="trust_auditor">
+                  <rect class="node-box" x="34" y="146" width="132" height="46" rx="12" />
+                  <text class="node-title" x="100" y="165">trust_auditor</text>
+                  <text class="node-sub" x="100" y="180">internal · policy audit</text>
+                </g>
+                <g class="topo-node node-caller" data-node="deal_planner">
+                  <rect class="node-box" x="34" y="250" width="132" height="46" rx="12" />
+                  <text class="node-title" x="100" y="269">deal_planner</text>
+                  <text class="node-sub" x="100" y="284">internal · site actions</text>
+                </g>
+                <g class="topo-node node-boundary" data-node="consentGate">
+                  <rect class="node-box" x="206" y="89" width="132" height="46" rx="12" />
+                  <text class="node-title" x="272" y="108">Consent Gate</text>
+                  <text class="node-sub" x="272" y="123">explicit approval · per contact</text>
+                </g>
+                <g class="topo-node node-boundary" data-node="firewall">
+                  <rect class="node-box" x="206" y="191" width="132" height="46" rx="12" />
+                  <text class="node-title" x="272" y="210">sly_data Firewall</text>
+                  <text class="node-sub" x="272" y="225">default deny · red-shield</text>
+                </g>
+                <g class="topo-node node-peer" data-node="grant_advisor">
+                  <rect class="node-box" x="396" y="129" width="134" height="46" rx="12" />
+                  <text class="node-title" x="463" y="148">grant_advisor</text>
+                  <text class="node-sub" x="463" y="163">peer front agent</text>
+                </g>
+                <g class="topo-node node-peer" data-node="eligibility_checker">
+                  <rect class="node-box" x="396" y="236" width="134" height="46" rx="12" />
+                  <text class="node-title" x="463" y="255">eligibility_checker</text>
+                  <text class="node-sub" x="463" y="270">peer specialist</text>
+                </g>
+                <g class="topo-node node-workspace" data-node="workspace">
+                  <rect class="node-box" x="325" y="334" width="150" height="38" rx="12" />
+                  <text class="node-title" x="400" y="351">Workspace Board</text>
+                  <text class="node-sub" x="400" y="364">caller DOM · site actions</text>
+                </g>
+              </svg>
+            </div>
+            <div class="topo-legend" aria-hidden="true">
+              <span><i class="legend-dot dot-caller"></i>Caller agent</span>
+              <span><i class="legend-dot dot-boundary"></i>Trust boundary</span>
+              <span><i class="legend-dot dot-peer"></i>Peer agent</span>
+              <span><i class="legend-dot dot-alert"></i>Red-shield block</span>
+              <span><i class="legend-dot dot-workspace"></i>Confirmed DOM write</span>
+            </div>
+          </section>
+
+          <section class="panel trace-panel" aria-label="Live execution trace">
+            <header class="panel-head">
+              <div class="panel-head-copy">
+                <h2>Live Execution Trace</h2>
+                <p class="panel-sub">Every delegation, consent decision, firewall block and receipt</p>
+              </div>
+              <div class="trace-head-right">
+                <span class="chip chip-shield" id="traceShieldCount" title="Red-shield firewall events">0 shielded</span>
+                <span class="chip" id="traceCount">0 events</span>
+                <button type="button" class="icon-btn" data-action="clear-trace" title="Clear trace" aria-label="Clear trace">⌫</button>
+              </div>
+            </header>
+            <div class="trace-list" id="traceList" role="log" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT: workspace board -->
+        <section class="panel workspace-panel" aria-label="Live interactive workspace board">
+          <header class="panel-head">
+            <div class="panel-head-copy">
+              <h2>Live Interactive Workspace Board</h2>
+              <p class="panel-sub" id="workspaceSub">0 cards · 0 rows · confirmed writes only</p>
+            </div>
+            <div class="panel-head-right">
+              <span class="chip chip-green" id="boardLiveChip">live DOM</span>
+            </div>
+          </header>
+          <div class="workspace-toolbar">
+            <button type="button" class="btn btn-small btn-ghost" data-action="export-audit" title="Invoke the read Site Action export_audit_report (no confirmation required)">Export Audit</button>
+            <button type="button" class="btn btn-small btn-ghost" data-action="export-workspace" title="Download the current board as JSON">Export JSON</button>
+            <button type="button" class="btn btn-small btn-ghost danger" data-action="clear-workspace" title="Remove all cards and comparison rows from this tab">Clear Board</button>
+          </div>
+          <div class="workspace-scroll" id="workspaceScroll">
+            <div class="board-section">
+              <div class="board-section-head">
+                <h3>Grant Match Comparison</h3>
+                <span class="board-count" id="rowCount">0 rows</span>
+              </div>
+              <div class="comparison-wrap" id="comparisonWrap"></div>
+            </div>
+            <div class="board-section">
+              <div class="board-section-head">
+                <h3>Recommendation Cards</h3>
+                <span class="board-count" id="cardCount">0 cards</span>
+              </div>
+              <div class="cards-list" id="cardsList"></div>
+            </div>
+          </div>
+          <footer class="workspace-foot">
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Write actions execute on this origin only after you approve the exact payload in the Site Action Confirmation modal.
+          </footer>
+        </section>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ TAB 2 · VALIDATOR ═══════════════════════ -->
+    <section id="tab-validator" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-validator" hidden>
+      <div class="validator-grid">
+        <section class="panel validator-input-panel">
+          <header class="panel-head">
+            <div class="panel-head-copy">
+              <h2>Spec Conformance Validator</h2>
+              <p class="panel-sub">Audit any manifest or network against MVP Profile 0.3</p>
+            </div>
+          </header>
+          <div class="validator-input-body">
+            <div class="validator-block">
+              <h3><span class="step-dot">1</span> This published site</h3>
+              <p>Fetches <code>agent-manifest.json</code>, resolves every declared network definition, and validates the whole bundle.</p>
+              <button type="button" class="btn btn-primary btn-block" data-action="validate-site" id="validateSiteBtn">Check this site's manifest &amp; networks</button>
+            </div>
+            <div class="validator-block">
+              <h3><span class="step-dot">2</span> Paste custom JSON</h3>
+              <p>A manifest (with <code>networks[]</code>) or a resolved network definition (with <code>metadata</code> + <code>tools[]</code>).</p>
+              <label class="sr-only" for="validatorJson">JSON to validate</label>
+              <textarea id="validatorJson" class="code-input" rows="7" spellcheck="false" placeholder='{ "spec_version": "0.3", "site": { "name": "My Site" }, "networks": [ … ] }'></textarea>
+              <button type="button" class="btn btn-secondary btn-block" data-action="validate-paste" id="validatePasteBtn">Validate pasted JSON</button>
+            </div>
+            <div class="validator-block">
+              <h3><span class="step-dot">3</span> Audit a public agentic site</h3>
+              <p>Enter a site base URL (<code>https://peer.example/agents/</code>) or a network URL (<code>…/agents/transit</code>). Remote sites must send CORS headers on public artifacts.</p>
+              <div class="url-row">
+                <label class="sr-only" for="validatorUrl">Public agentic site URL</label>
+                <input type="url" id="validatorUrl" class="text-input" placeholder="https://agentic-site.example/" spellcheck="false" autocomplete="off" />
+                <button type="button" class="btn btn-secondary" data-action="validate-url" id="validateUrlBtn">Audit URL</button>
+              </div>
+            </div>
+            <div class="validator-note">
+              <strong>Scoring model.</strong> Every check starts at 100 points; each failed check costs 14 and each warning costs 4. Any failure makes the artifact non-compliant, and the TrustMesh runtime refuses to execute non-compliant peers (fail-closed).
+            </div>
+          </div>
+        </section>
+
+        <section class="panel validator-result-panel" aria-live="polite">
+          <div id="validatorResult" class="validator-result"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ TAB 3 · INSPECTOR ═══════════════════════ -->
+    <section id="tab-inspector" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-inspector" hidden>
+      <div class="inspector-grid">
+        <section class="panel inspector-code-panel">
+          <header class="panel-head">
+            <div class="panel-head-copy">
+              <h2>Published Artifacts</h2>
+              <p class="panel-sub">Read-only view of the files other agent sites fetch</p>
+            </div>
+            <button type="button" class="btn btn-small btn-ghost" data-action="copy-json" id="copyJsonBtn">Copy JSON</button>
+          </header>
+          <div class="inspector-body">
+            <nav class="inspector-nav" id="inspectorNav" aria-label="Published files"></nav>
+            <pre class="json-view" id="jsonView" tabindex="0" aria-label="Raw JSON of the selected artifact"><code id="jsonCode"></code></pre>
+          </div>
+        </section>
+
+        <section class="panel inspector-matrix-panel">
+          <header class="panel-head">
+            <div class="panel-head-copy">
+              <h2>Permission &amp; Capability Matrix</h2>
+              <p class="panel-sub">Who can call what, which actions write, and what may cross a peer boundary</p>
+            </div>
+          </header>
+          <div class="inspector-matrix" id="inspectorMatrix"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>TrustMesh</strong> · Open Agentic Web Studio &amp; Peer Trust Runtime</span>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <span>Worldwide Agentic Web <strong>MVP Profile 0.3</strong> · zero build dependencies · MIT License</span>
+    <span class="footer-sep" aria-hidden="true">•</span>
+    <span>Demo grant catalog is illustrative data, not real offers.</span>
+  </footer>
+
+  <!-- ═══════════════════════ LLM ROUTER / BYOK DRAWER ═══════════════════════ -->
+  <div id="drawerBackdrop" class="drawer-backdrop" data-action="close-drawer" aria-hidden="true"></div>
+  <aside id="routerDrawer" class="drawer" aria-hidden="true" aria-labelledby="routerDrawerTitle">
+    <header class="drawer-head">
+      <div>
+        <h2 id="routerDrawerTitle">Configure LLM Router</h2>
+        <p>BYOK · OpenAI-compatible <code>/chat/completions</code></p>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-drawer" aria-label="Close router settings">✕</button>
+    </header>
+    <div class="drawer-body">
+      <div class="field">
+        <span class="field-label">Provider preset</span>
+        <div class="preset-grid" id="presetGrid" role="group" aria-label="Provider presets"></div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="routerBaseUrl">Base URL</label>
+        <input class="text-input" id="routerBaseUrl" type="url" placeholder="https://api.deepseek.com/v1" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="routerModel">Model</label>
+        <input class="text-input" id="routerModel" type="text" placeholder="deepseek-chat" spellcheck="false" autocomplete="off" />
+        <p class="field-hint" id="routerPresetNote">Choose a preset or enter any OpenAI-compatible endpoint.</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="routerApiKey">API key</label>
+        <div class="key-row">
+          <input class="text-input" id="routerApiKey" data-agent-check="key" type="password" placeholder="Paste your provider key" spellcheck="false" autocomplete="off" />
+          <button type="button" class="btn btn-small btn-ghost" data-action="toggle-key" id="toggleKeyBtn">Show</button>
+        </div>
+        <p class="field-hint">Stored only in this tab's <code>sessionStorage</code> and sent only to the router above.</p>
+      </div>
+      <div class="field field-inline">
+        <label class="field-label" for="routerTemp">Temperature</label>
+        <input class="text-input text-input-small" id="routerTemp" type="number" min="0" max="1" step="0.05" value="0.2" />
+      </div>
+      <div class="router-status" id="routerStatus" hidden></div>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-secondary btn-block" data-action="test-router" id="testRouterBtn">Test connection</button>
+        <button type="button" class="btn btn-primary btn-block" data-action="save-router" id="saveRouterBtn" data-agent-check="key-save">Save &amp; Activate BYOK</button>
+        <button type="button" class="btn btn-ghost btn-block" data-action="use-demo" id="useDemoBtn">Switch to Zero-Key Demo</button>
+        <button type="button" class="btn btn-ghost btn-block danger" data-action="clear-router" id="clearRouterBtn">Delete saved settings</button>
+      </div>
+      <div class="drawer-notes">
+        <h3>How your key is handled</h3>
+        <ul>
+          <li>Stored in <code>sessionStorage</code> for this tab only; it disappears when the tab closes.</li>
+          <li>Attached only to model requests sent to the router base URL you choose above.</li>
+          <li>Never written to URLs, manifests, prompts, traces, site action arguments or peer-site requests.</li>
+          <li>A loaded peer inherits your active router and cannot replace it or read the key.</li>
+          <li>Browser calls require the router to allow CORS from this origin. A 401, 404 or CORS failure is shown in the trace and the run fails closed.</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal + toast roots -->
+  <div id="modalRoot" class="modal-root"></div>
+  <div id="toasts" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

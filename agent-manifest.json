@@ -1,0 +1,162 @@
+{
+  "spec_version": "0.3",
+  "site": {
+    "name": "TrustMesh",
+    "title": "TrustMesh — Open Agentic Web Studio & Peer Trust Runtime",
+    "description": "An open, zero-build studio for publishing portable multi-agent networks, auditing Worldwide Agentic Web MVP Profile 0.3 conformance, and composing peer agent sites behind an explicit consent gate and a default-deny sly_data firewall.",
+    "license": "MIT",
+    "homepage": "https://ygwangjiabei.github.io/trustmesh-agentic-web/",
+    "repository": "https://github.com/YGwangjiabei/trustmesh-agentic-web",
+    "tags": ["agentic-web", "multi-agent", "peer-trust", "sly-data", "site-actions", "byok"]
+  },
+  "default_network": "trustmesh-coordinator",
+  "llm_router": {
+    "protocol": "openai-chat-completions",
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "temperature": 0.2,
+    "note": "Published BYOK default (OpenAI-compatible tool calling). Visitors still get the built-in zero-key deterministic demo engine until they save a provider key."
+  },
+  "actions": {
+    "agentTools": ["add_workspace_card", "update_comparison_row", "export_audit_report"],
+    "siteActions": [
+      {
+        "name": "add_workspace_card",
+        "description": "Adds a structured recommendation, privacy, plan, risk or insight card to the Live Interactive Workspace Board. Irreversible: it requires explicit visitor confirmation before it runs.",
+        "effect": "irreversible"
+      },
+      {
+        "name": "update_comparison_row",
+        "description": "Upserts one row in the workspace Grant Match Comparison table, keyed by advisor and program name. Requires explicit visitor confirmation.",
+        "effect": "write"
+      },
+      {
+        "name": "export_audit_report",
+        "description": "Read-only: builds a JSON or Markdown audit report of the current workspace, execution trace and peer trust decisions.",
+        "effect": "read"
+      }
+    ],
+    "module": "./app.js"
+  },
+  "inference": {
+    "mode": "demo-or-byok",
+    "protocol": "openai-chat-completions",
+    "default": {
+      "provider": "zero-key-demo-engine",
+      "model": "trustmesh-demo-orchestrator",
+      "base_url": null,
+      "requires_key": false,
+      "publisher_funded": true,
+      "description": "Deterministic in-browser demo engine. No API key and no LLM network calls are required."
+    },
+    "byok": {
+      "enabled": true,
+      "storage": "sessionStorage (this tab only)",
+      "presets": ["deepseek", "otari", "openai", "openrouter", "custom"],
+      "model_hints": ["deepseek-chat", "alibaba/qwen3.8-flash", "gpt-4o-mini"],
+      "credential_policy": "The visitor's key is attached only to requests sent to the router they selected. It is never placed in URLs, manifests, prompts, traces, site action arguments, or peer-site requests."
+    }
+  },
+  "peer_policy": {
+    "default": "deny",
+    "require_https": true,
+    "require_consent_per_contact": true
+  },
+  "networks": [
+    {
+      "name": "trustmesh-coordinator",
+      "front_man": "mesh_orchestrator",
+      "front_agent": "mesh_orchestrator",
+      "network_url": "./networks/trustmesh-coordinator.json",
+      "hocon": "./networks/trustmesh-coordinator.json",
+      "description": "Caller-site network. mesh_orchestrator plans the work, trust_auditor verifies peer and privacy policy, and deal_planner turns verified results into workspace cards and comparison rows through confirmed Site Actions.",
+      "role": "caller",
+      "capabilities": [
+        "multi-agent delegation: mesh_orchestrator → trust_auditor / deal_planner",
+        "consent-gated peer federation, including any external CORS-enabled peer URL",
+        "default-deny sly_data firewall (only session_locale and budget_tier may cross a peer boundary)",
+        "confirmed write Site Actions: add_workspace_card, update_comparison_row",
+        "read Site Action: export_audit_report",
+        "pluggable inference: Zero-Key Demo Engine or BYOK OpenAI-compatible router"
+      ],
+      "peer_policy": {
+        "default": "deny",
+        "mode": "allowlist-and-consent",
+        "allowed_origins": ["self"],
+        "allowed_peer_urls": ["/networks/peer-grant-advisor"],
+        "allow_external_peer_with_consent": true,
+        "require_https": true,
+        "require_consent_per_contact": true,
+        "max_peer_hops": 2,
+        "max_peer_invocations": 6
+      },
+      "links": {
+        "peer-grant-advisor": "/networks/peer-grant-advisor"
+      },
+      "sly_data": {
+        "default_policy": "deny",
+        "allow_cross_peer": ["session_locale", "budget_tier"],
+        "blocked_sensitive_fields": ["api_key", "user_email", "payment_token", "password", "access_token"],
+        "red_shield": { "enabled": true, "mask_logs": true }
+      },
+      "inference": {
+        "mode": "demo-or-byok",
+        "default": {
+          "provider": "zero-key-demo-engine",
+          "model": "trustmesh-demo-orchestrator",
+          "base_url": null,
+          "requires_key": false
+        },
+        "byok": {
+          "protocol": "openai-chat-completions",
+          "presets": ["deepseek", "otari", "openai", "openrouter", "custom"]
+        }
+      }
+    },
+    {
+      "name": "peer-grant-advisor",
+      "front_man": "grant_advisor",
+      "front_agent": "grant_advisor",
+      "network_url": "./networks/peer-grant-advisor.json",
+      "hocon": "./networks/peer-grant-advisor.json",
+      "description": "OpenGrant Advisor — a public peer agent network. It accepts sanitized context (session_locale, budget_tier), returns a structured shortlist from an illustrative grant catalog, and verifies eligibility with the eligibility_checker specialist.",
+      "role": "peer",
+      "capabilities": [
+        "sanitized intake limited to session_locale and budget_tier",
+        "illustrative grant matching with fit scores, costs and deadlines",
+        "eligibility verification by internal specialist eligibility_checker",
+        "returns structured recommendations as ordinary tool results"
+      ],
+      "peer_policy": {
+        "default": "deny",
+        "mode": "inbound-only",
+        "allowed_origins": [],
+        "allowed_peer_urls": [],
+        "allow_external_peer_with_consent": false,
+        "require_https": true,
+        "require_consent_per_contact": true,
+        "max_peer_hops": 0,
+        "max_peer_invocations": 0
+      },
+      "links": {},
+      "sly_data": {
+        "default_policy": "deny",
+        "accepted_fields": ["session_locale", "budget_tier"],
+        "never_accept": ["api_key", "user_email", "payment_token", "password", "access_token"]
+      },
+      "inference": {
+        "mode": "inherit-caller-router",
+        "default": {
+          "provider": "zero-key-demo-engine",
+          "model": "trustmesh-demo-orchestrator",
+          "base_url": null,
+          "requires_key": false
+        },
+        "byok": {
+          "protocol": "openai-chat-completions",
+          "note": "A loaded peer inherits the caller's active router and never receives the visitor's key. Router metadata here is informational only."
+        }
+      }
+    }
+  ]
+}
