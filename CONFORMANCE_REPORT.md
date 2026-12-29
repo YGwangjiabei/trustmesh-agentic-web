@@ -1,25 +1,25 @@
 # TrustMesh — Official OAW Conformance Report
 
-- **Target:** `d:\Monetization-Studio\agentic-web-mvp\` (TrustMesh)
+- **Target:** `./` (TrustMesh static site root)
 - **Date:** 2026-12-29
-- **Official checker (unmodified):** `C:\Users\24789\.gemini\antigravity\brain\bcbf51ab-35bd-4ef0-a41a-8686761b9a8f\scratch\oaw-official-repo\conformance\check_site.mjs`
-- **Test harness:** `C:\Users\24789\.gemini\antigravity\brain\bcbf51ab-35bd-4ef0-a41a-8686761b9a8f\scratch\run-oaw-check.mjs` (serves `d:\Monetization-Studio\agentic-web-mvp` at `http://127.0.0.1:4188/` with `Access-Control-Allow-Origin: *`)
+- **Official checker (unmodified):** `cognizant-ai-labs/agentic-web` → `conformance/check_site.mjs`
+- **Test harness:** Local static HTTP server serving `./` at `http://127.0.0.1:4188/` with `Access-Control-Allow-Origin: *`
 - **Browser used by the page check:** Chrome/159.0.8154.113 (auto-detected; no `--chrome` override needed)
 
 ## Result summary
 
 | Run | Command | Outcome |
 | --- | --- | --- |
-| Published files only | `node "<scratch>\run-oaw-check.mjs"` section 1 → `check_site.mjs http://127.0.0.1:4188/ --files-only` | **Zero `FAIL` checks**: S1, M1–M5, L1, N1–N12, F1 and R1 all **PASS**; only the expected `WARN S2 site.https` (loopback http). Note: `--files-only` always prints `Result: FAIL` because the page check is skipped by design. |
-| Full file + headless Chrome page check | `node "<scratch>\run-oaw-check.mjs"` section 2 → `check_site.mjs http://127.0.0.1:4188/ --local-site --scripted-only` | **Result: PASS** — **zero `FAIL`s**. P1 page.runs, P3 page.grounded, P4 page.asks, P5 page.partner and P6 page.key all PASS; P2 page.model is INFO (real request skipped by `--scripted-only`). |
-| Extra verification (no key set) | `check_site.mjs http://127.0.0.1:4189/ --local-site` | **Result: PASS** — P2 page.model is INFO because `CONFORMANCE_DEEPSEEK_API_KEY` is not set. |
+| Published files only | `node conformance/check_site.mjs http://127.0.0.1:4188/ --files-only` | **Zero `FAIL` checks**: S1, M1–M5, L1, N1–N12, F1 and R1 all **PASS**; only the expected `WARN S2 site.https` (loopback http). Note: `--files-only` always prints `Result: FAIL` because the page check is skipped by design. |
+| Full file + headless Chrome page check | `node conformance/check_site.mjs http://127.0.0.1:4188/ --local-site --scripted-only` | **Result: PASS** — **zero `FAIL`s**. P1 page.runs, P3 page.grounded, P4 page.asks, P5 page.partner and P6 page.key all PASS; P2 page.model is INFO (real request skipped by `--scripted-only`). |
+| Extra verification (no key set) | `node conformance/check_site.mjs http://127.0.0.1:4189/ --local-site` | **Result: PASS** — P2 page.model is INFO because `CONFORMANCE_DEEPSEEK_API_KEY` is not set. |
 
 ## Full PASS output — `--local-site --scripted-only`
 
 Command:
 
-```powershell
-node "C:\Users\24789\.gemini\antigravity\brain\bcbf51ab-35bd-4ef0-a41a-8686761b9a8f\scratch\run-oaw-check.mjs"
+```bash
+node conformance/check_site.mjs http://127.0.0.1:4188/ --local-site --scripted-only
 ```
 
 Output of section 2 (the `--files-only` section of the same run follows below):
