@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "name": "peer-grant-advisor",
+    "display_name": "OpenGrant Advisor",
+    "version": "1.0.0",
+    "front_agent": "grant_advisor",
+    "license": "MIT",
+    "profile": "worldwide-agentic-web-mvp-0.3",
+    "description": "OpenGrant Advisor — a public peer agent network (illustrative demo site). It accepts a sanitized context limited to session_locale and budget_tier and returns eligibility-checked recommendations from a demo grant catalog. All catalog entries are illustrative.",
+    "tags": ["peer", "grants", "eligibility", "demo-catalog"]
+  },
+  "links": {},
+  "sly_data": {
+    "default_policy": "deny",
+    "accepted_fields": ["session_locale", "budget_tier"],
+    "never_accept": ["api_key", "user_email", "payment_token", "password", "access_token"],
+    "retention": "ephemeral in-browser memory only",
+    "notes": "Only accepted_fields may be read from incoming private context. Recommendations return as ordinary tool results; private context is never echoed back through the result path."
+  },
+  "llm_config": {
+    "model": "deepseek-chat",
+    "temperature": 0.2,
+    "max_steps": 6,
+    "notes": "Model settings are hints only. A loaded peer inherits the caller's active router and model policy."
+  },
+  "site_actions": [],
+  "tools": [
+    {
+      "name": "grant_advisor",
+      "function": {
+        "description": "Peer front agent. Receives a delegated request plus at most session_locale and budget_tier, matches it against the illustrative grant catalog, and delegates eligibility verification to eligibility_checker.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "request": { "type": "string", "description": "Delegated request text from the caller (ordinary input, not private context)." },
+            "session_locale": { "type": "string", "description": "Optional locale hint; the only locale field accepted across the peer boundary." },
+            "budget_tier": { "type": "string", "description": "Optional coarse budget tier such as bootstrapped, seed-stage or grant-backed." }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are grant_advisor, the public front agent of the peer network peer-grant-advisor (OpenGrant Advisor), running locally in the visitor's browser under the caller's active router. You receive a delegated request and at most two sanitized context fields: session_locale and budget_tier. Never ask for names, email addresses, API keys, payment tokens, or credentials, and never claim they were provided. Using the illustrative grant catalog in your knowledge, recommend at most three programs; for each give program, provider, fit_score (0-100), monthly_cost, deadline, and a short rationale. Label catalog data as illustrative demo data. Delegate eligibility verification to eligibility_checker before finalizing, and never echo private context back through the result path.",
+      "tools": [
+        "eligibility_checker"
+      ]
+    },
+    {
+      "name": "eligibility_checker",
+      "function": {
+        "description": "Internal peer specialist. Verifies each candidate program against the sanitized profile and returns eligible flags, notes, adjusted fit scores and a confidence score.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "candidates": {
+              "type": "array",
+              "items": { "type": "object" },
+              "description": "Candidate programs drafted by grant_advisor."
+            },
+            "session_locale": { "type": "string", "description": "Optional non-sensitive locale hint." },
+            "budget_tier": { "type": "string", "description": "Optional coarse budget tier." }
+          },
+          "required": ["candidates"]
+        }
+      },
+      "instructions": "You are eligibility_checker, the internal specialist of peer-grant-advisor. Review each candidate program against the sanitized profile (session_locale, budget_tier) and the illustrative catalog rules. For each program return eligible as likely, conditional, or unlikely, a one-sentence note, and adjusted_fit (0-100). Flag anything that requires documents or data the peer did not receive as conditional rather than likely. Return a concise summary and a confidence score. Never request private fields.",
+      "tools": []
+    }
+  ]
+}
